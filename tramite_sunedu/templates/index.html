@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Validador SUNEDU - blessed_pi</title>
+    <style>
+        :root { --primary: #2c3e50; --accent: #3498db; --success: #27ae60; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f0f2f5; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .card { background: white; padding: 40px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); width: 100%; max-width: 400px; text-align: center; }
+        h1 { color: var(--primary); margin-bottom: 10px; font-size: 22px; }
+        p { color: #666; font-size: 14px; margin-bottom: 25px; }
+        .input-group { text-align: left; margin-bottom: 15px; }
+        label { display: block; font-size: 12px; font-weight: bold; color: var(--primary); margin-bottom: 5px; }
+        input[type="text"], input[type="file"] { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 8px; box-sizing: border-box; }
+        button { width: 100%; background: var(--accent); color: white; border: none; padding: 15px; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; transition: 0.3s; margin-top: 10px; }
+        button:hover { background: #2980b9; transform: translateY(-2px); }
+        
+        /* Barra de Progreso */
+        #loading { display: none; margin-top: 20px; }
+        .progress-container { background: #eee; border-radius: 10px; height: 8px; width: 100%; overflow: hidden; margin-top: 10px; }
+        .progress-bar { background: var(--success); height: 100%; width: 0%; transition: width 0.4s; }
+        
+        .signature { margin-top: 30px; font-size: 13px; color: #95a5a6; font-style: italic; }
+        .signature b { color: var(--accent); }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>Validador de Fotos</h1>
+        <p>Formato oficial SUNEDU: 240x288px y 300 DPI.</p>
+        
+        <form id="fotoForm" action="/procesar" method="post" enctype="multipart/form-data">
+            <div class="input-group">
+                <label>1. Selecciona tu imagen</label>
+                <input type="file" name="foto" accept="image/*" required>
+            </div>
+            
+            <div class="input-group">
+                <label>2. Nombre del archivo final</label>
+                <input type="text" name="nombre_archivo" placeholder="ejemplo: mi_foto_carne" required>
+            </div>
+            
+            <button type="submit" id="btnSubmit">Procesar y Descargar</button>
+        </form>
+
+        <div id="loading">
+            <span id="msg">Analizando rostro y limpiando fondo...</span>
+            <div class="progress-container">
+                <div class="progress-bar" id="bar"></div>
+            </div>
+        </div>
+
+        <div class="signature">Hecho por <b>blessed_pi</b></div>
+    </div>
+
+    <script>
+        const form = document.getElementById('fotoForm');
+        const loading = document.getElementById('loading');
+        const bar = document.getElementById('bar');
+        const btn = document.getElementById('btnSubmit');
+
+        form.onsubmit = function() {
+            btn.disabled = true;
+            btn.style.background = "#bdc3c7";
+            loading.style.display = 'block';
+            
+            let progress = 0;
+            const interval = setInterval(() => {
+                if (progress >= 95) {
+                    clearInterval(interval);
+                } else {
+                    progress += (100 - progress) * 0.1;
+                    bar.style.width = progress + '%';
+                }
+            }, 500);
+        };
+    </script>
+</body>
+</html>

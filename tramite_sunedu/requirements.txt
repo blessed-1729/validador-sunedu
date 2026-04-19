@@ -1,0 +1,5 @@
+Flask
+rembg[cpu]
+Pillow
+opencv-python-headless
+gunicorn
